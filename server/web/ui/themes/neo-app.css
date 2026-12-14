@@ -1,0 +1,16 @@
+/* Neo のメイン画面 (index.html)。共通の色は neo.css にある */
+:root[data-theme="neo"] {
+  --bg: var(--n-bg); --fg: var(--n-fg); --muted: var(--n-muted); --line: var(--n-line);
+  --accent: var(--n-accent); --chip: var(--n-surface); --lane: var(--n-side); --card: var(--n-bg);
+  --claude: var(--n-accent); --bar: var(--n-ok);
+  --working: var(--n-ok); --warn: var(--n-warn); --danger: var(--n-danger); --frame-bg: var(--n-bg);
+  --perm-line: var(--n-warn); --perm-bg: color-mix(in srgb, var(--n-warn) 10%, var(--n-bg));
+  --perm-card: var(--n-card); --perm-card-line: var(--n-line);
+  --perm-del-bg: color-mix(in srgb, var(--n-danger) 14%, transparent); --perm-del-fg: var(--n-danger);
+  --perm-add-bg: color-mix(in srgb, var(--n-ok) 14%, transparent); --perm-add-fg: var(--n-ok);
+  --perm-deny: var(--n-danger); --perm-allow: var(--n-accent);
+  --msg-pre-bg: var(--n-code); --msg-pre-fg: var(--n-fg);
+}
+
+:root[data-theme="neo"] body { font-size: 13px; line-height: 1.55; letter-spacing: .01em; }
+
