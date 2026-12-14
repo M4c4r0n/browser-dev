@@ -13,6 +13,16 @@
   --warn: #d29922;
   --danger: #e5484d;
   --frame-bg: #fff;
+  --perm-line: #e5b73b;
+  --perm-bg: #fff7e0;
+  --perm-card: #fff;
+  --perm-card-line: #d8dce3;
+  --perm-del-bg: #ffecec;
+  --perm-del-fg: #8a1f1f;
+  --perm-add-bg: #e8f7ec;
+  --perm-add-fg: #14532d;
+  --perm-deny: #c62828;
+  --perm-allow: #2f6fed;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -185,18 +195,18 @@ body.side-hidden #rail { display: flex; }
 .composer .composer-body .thumb button { height: 20px; border-radius: 0 0 0 6px; background: rgba(0, 0, 0, .6); color: #fff; }
 
 .permbox:empty { display: none; }
-.perm { margin: 0 0 8px; border: 1px solid #e5b73b; background: #fff7e0; border-radius: 10px; padding: 10px 12px; animation: permrise .18s ease-out; }
+.perm { margin: 0 0 8px; border: 1px solid var(--perm-line); background: var(--perm-bg); border-radius: 10px; padding: 10px 12px; animation: permrise .18s ease-out; }
 @keyframes permrise { from { transform: translateY(8px); opacity: 0; } to { transform: none; opacity: 1; } }
 .perm .phead { display: flex; align-items: center; gap: 8px; font-weight: 600; }
-.perm .ptag { font-size: 11px; background: #fff; border: 1px solid #e5b73b; border-radius: 999px; padding: 0 8px; }
+.perm .ptag { font-size: 11px; background: var(--perm-card); border: 1px solid var(--perm-line); border-radius: 999px; padding: 0 8px; }
 .perm .ppath { margin: 6px 0 4px; font: 12px/1.5 ui-monospace, Menlo, monospace; word-break: break-all; }
-.perm .pdiff { font: 12px/1.5 ui-monospace, Menlo, monospace; background: #fff; border: 1px solid #d8dce3; border-radius: 6px; padding: 6px 8px; max-height: 130px; overflow: auto; white-space: pre-wrap; }
+.perm .pdiff { font: 12px/1.5 ui-monospace, Menlo, monospace; background: var(--perm-card); border: 1px solid var(--perm-card-line); border-radius: 6px; padding: 6px 8px; max-height: 130px; overflow: auto; white-space: pre-wrap; }
 .perm .pdiff span { display: block; }
-.perm .pdiff .del { background: #ffecec; color: #8a1f1f; }
-.perm .pdiff .add { background: #e8f7ec; color: #14532d; }
+.perm .pdiff .del { background: var(--perm-del-bg); color: var(--perm-del-fg); }
+.perm .pdiff .add { background: var(--perm-add-bg); color: var(--perm-add-fg); }
 .perm .prow { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
 .perm .psp { flex: 1; font-size: 12px; opacity: .7; }
-.perm .pdeny { color: #c62828; }
-.perm .pallow { background: #2f6fed; border-color: #2f6fed; color: #fff; font-weight: 600; }
-.perm .ptrunc { color: #8a1f1f; font-size: 12px; margin-bottom: 4px; }
+.perm .pdeny { color: var(--perm-deny); }
+.perm .pallow { background: var(--perm-allow); border-color: var(--perm-allow); color: #fff; font-weight: 600; }
+.perm .ptrunc { color: var(--perm-del-fg); font-size: 12px; margin-bottom: 4px; }
 .perm button:disabled { opacity: .4; cursor: not-allowed; }
