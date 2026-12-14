@@ -16,3 +16,34 @@
 :root[data-theme="neo"] .rchip:hover { background: var(--n-hover); color: var(--n-fg); }
 :root[data-theme="neo"] .rchip.on { background: var(--n-active); color: var(--n-fg); }
 
+/* 列: 枠と太い下線をやめ、見出しの左の点で列の意味を示す */
+:root[data-theme="neo"] #main { gap: 14px; padding: 14px 20px; }
+:root[data-theme="neo"] .lane { flex-basis: 320px; border: 0; border-radius: 0; }
+:root[data-theme="neo"] .lane.vacant { flex-basis: 160px; opacity: .55; }
+:root[data-theme="neo"] .lhead { justify-content: flex-start; gap: 8px; align-items: center; padding: 4px 4px 10px; border-bottom: 0; font-size: 12px; font-weight: 600; color: var(--n-fg2); }
+:root[data-theme="neo"] .lhead::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--n-muted); }
+:root[data-theme="neo"] .lane.red .lhead::before { background: var(--n-danger); }
+:root[data-theme="neo"] .lane.amber .lhead::before { background: var(--n-warn); }
+:root[data-theme="neo"] .lane.green .lhead::before { background: var(--n-ok); }
+:root[data-theme="neo"] .lane.blue .lhead::before { background: var(--n-info); }
+:root[data-theme="neo"] .lcount { color: var(--n-muted); font-variant-numeric: tabular-nums; }
+:root[data-theme="neo"] .lbody { padding: 0; gap: 8px; }
+:root[data-theme="neo"] .none { padding: 16px 0; border: 1px dashed var(--n-line); border-radius: 10px; }
+
+:root[data-theme="neo"] .card { padding: 12px 14px; border-radius: 10px; box-shadow: var(--n-shadow); transition: border-color .15s; }
+:root[data-theme="neo"] .card:hover { border-color: color-mix(in srgb, var(--n-fg) 18%, transparent); }
+:root[data-theme="neo"] .card .title a { font-size: 13px; font-weight: 500; line-height: 1.5; }
+:root[data-theme="neo"] .sub { margin-top: 6px; font-size: 11.5px; font-variant-numeric: tabular-nums; }
+:root[data-theme="neo"] .repo { padding: 0; margin-right: 6px; background: transparent; color: var(--n-fg2); font-weight: 500; }
+:root[data-theme="neo"] .next { display: flex; align-items: center; gap: 6px; margin-top: 10px; padding: 0; background: transparent; color: var(--n-fg2); font-size: 12px; }
+:root[data-theme="neo"] .next::before { content: "→"; color: var(--n-muted); }
+:root[data-theme="neo"] .next.red { color: var(--n-danger); }
+:root[data-theme="neo"] .next.red::before { content: "●"; font-size: 8px; color: var(--n-danger); }
+:root[data-theme="neo"] .act { height: 28px; margin-top: 8px; border: 0; border-radius: 7px; background: var(--n-surface); color: var(--n-fg); font-size: 12px; font-weight: 500; }
+:root[data-theme="neo"] .act:hover:not(:disabled) { background: var(--n-fg); color: var(--n-bg); }
+:root[data-theme="neo"] .act.danger { background: color-mix(in srgb, var(--n-ok) 16%, transparent); color: var(--n-ok); }
+:root[data-theme="neo"] .changes { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--n-line); color: var(--n-fg2); font-size: 11.5px; }
+:root[data-theme="neo"] .tags { margin-top: 10px; gap: 4px; }
+:root[data-theme="neo"] .tag { padding: 0 7px; border-radius: 5px; font-size: 10.5px; line-height: 18px; }
+:root[data-theme="neo"]:not([data-scheme="dark"]) body { background: var(--n-page); }
+:root[data-theme="neo"]:not([data-scheme="dark"]) header { background: var(--n-page); }
