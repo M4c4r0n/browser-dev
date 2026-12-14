@@ -1,0 +1,6 @@
+/* Neo の部品集 (ui/kit.html)。部品そのものの上書きは neo.css にある */
+:root[data-theme="neo"]:not([data-scheme="dark"]) body { background: var(--n-page); }
+:root[data-theme="neo"] body { font-size: 13px; }
+:root[data-theme="neo"] h1 { font-weight: 600; }
+:root[data-theme="neo"] h2 { font-size: 11px; font-weight: 600; letter-spacing: .06em; }
+:root[data-theme="neo"] .demo { border: 1px solid var(--n-line); background: var(--n-card); }
