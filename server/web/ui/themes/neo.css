@@ -1,0 +1,26 @@
+/* テーマ「Neo」の共通部分。色の値と、kit.css の部品の上書きを置く。
+   画面ごとの上書きは neo-<画面>.css にあり、各画面は自分のものだけを読み込む。 */
+/* html でなく :root で書くのは、各画面の :root[data-scheme="dark"] と同じ強さにし、後から読むこちらを勝たせるため */
+:root[data-theme="neo"] {
+  color-scheme: light;
+  --n-bg: #fcfcfd;
+  --n-side: #f5f5f7;
+  --n-surface: #f0f0f3;
+  --n-card: #ffffff;
+  --n-page: #f7f7f9;
+  --n-term: #0c0d0f;
+  --n-hover: rgba(15, 17, 25, .045);
+  --n-active: rgba(15, 17, 25, .075);
+  --n-line: rgba(15, 17, 25, .08);
+  --n-fg: #1b1c20;
+  --n-fg2: #3c3f46;
+  --n-muted: #7a7e88;
+  --n-accent: #5b5bd6;
+  --n-accent-soft: rgba(91, 91, 214, .14);
+  --n-ok: #2f9e6e;
+  --n-warn: #c98a1b;
+  --n-danger: #d9534f;
+  --n-info: #3b82c4;
+  --n-code: #f0f0f3;
+  --n-shadow: 0 1px 2px rgba(15, 17, 25, .05);
+}
