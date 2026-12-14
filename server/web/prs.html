@@ -6,8 +6,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script src="/ui/theme.js"></script>
 <style>
-:root { color-scheme: light dark; --bg: #fff; --fg: #1f2328; --mute: #656d76; --line: #d0d7de; --red: #cf222e; --green: #1a7f37; --amber: #9a6700; --blue: #0969da; --chip: #f3f4f6; --card: #fff; --lane: #f6f8fa; }
-@media (prefers-color-scheme: dark) { :root { --bg: #0d1117; --fg: #e6edf3; --mute: #8b949e; --line: #30363d; --red: #ff7b72; --green: #56d364; --amber: #e3b341; --blue: #58a6ff; --chip: #21262d; --card: #161b22; --lane: #010409; } }
+:root { color-scheme: light; --bg: #fff; --fg: #1f2328; --mute: #656d76; --line: #d0d7de; --red: #cf222e; --green: #1a7f37; --amber: #9a6700; --blue: #0969da; --chip: #f3f4f6; --card: #fff; --lane: #f6f8fa; }
+:root[data-scheme="dark"] { color-scheme: dark; --bg: #0d1117; --fg: #e6edf3; --mute: #8b949e; --line: #30363d; --red: #ff7b72; --green: #56d364; --amber: #e3b341; --blue: #58a6ff; --chip: #21262d; --card: #161b22; --lane: #010409; }
 * { box-sizing: border-box; }
 html, body { height: 100%; }
 body { margin: 0; display: flex; flex-direction: column; background: var(--bg); color: var(--fg); font: 14px/1.5 -apple-system, "Hiragino Sans", sans-serif; }

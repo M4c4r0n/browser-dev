@@ -24,18 +24,16 @@
   --perm-deny: #c62828;
   --perm-allow: #2f6fed;
 }
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #0d1117;
-    --fg: #e6edf3;
-    --muted: #8d96a0;
-    --line: #30363d;
-    --accent: #58a6ff;
-    --bar: #3fb950;
-    --chip: #161b22;
-    --lane: #0f141b;
-    --card: #1c2330;
-  }
+:root[data-scheme="dark"] {
+  --bg: #0d1117;
+  --fg: #e6edf3;
+  --muted: #8d96a0;
+  --line: #30363d;
+  --accent: #58a6ff;
+  --bar: #3fb950;
+  --chip: #161b22;
+  --lane: #0f141b;
+  --card: #1c2330;
 }
 * { box-sizing: border-box; }
 * { scrollbar-width: none; }

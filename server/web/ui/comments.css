@@ -4,9 +4,11 @@
 .cm-crumb .sep { margin: 0 6px; opacity: .5; }
 .cm-crumb [aria-current] { font-weight: 600; opacity: .9; }
 :root { --cm-line: #d0d7de; --cm-bg: #f3f4f6; --cm-fg: #1f2328; --cm-muted: #656d76; --cm-accent: #0969da; --cm-input: #ffffff; }
+/* theme.js を読み込まない成果物のページでは、data-scheme が無いので OS の明暗に従う */
 @media (prefers-color-scheme: dark) {
-  :root { --cm-line: #30363d; --cm-bg: #161b22; --cm-fg: #e6edf3; --cm-muted: #8d96a0; --cm-accent: #58a6ff; --cm-input: #0d1117; }
+  :root:not([data-scheme]) { --cm-line: #30363d; --cm-bg: #161b22; --cm-fg: #e6edf3; --cm-muted: #8d96a0; --cm-accent: #58a6ff; --cm-input: #0d1117; }
 }
+:root[data-scheme="dark"] { --cm-line: #30363d; --cm-bg: #161b22; --cm-fg: #e6edf3; --cm-muted: #8d96a0; --cm-accent: #58a6ff; --cm-input: #0d1117; }
 .cm-box, .cm-pop-log { scrollbar-width: none; }
 .cm-box::-webkit-scrollbar, .cm-pop-log::-webkit-scrollbar { display: none; }
 .cm-box { max-height: 60vh; margin: 8px 0; padding: 8px 12px; overflow-y: auto; border: 1px solid var(--cm-line); border-radius: 6px; background: var(--cm-bg); color: var(--cm-fg); font-size: 14px; font-weight: 400; }
