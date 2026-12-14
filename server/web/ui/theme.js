@@ -1,6 +1,6 @@
 // 描画前に色を決めないと一瞬ちらつくので、各ページの <head> で同期的に読み込む。
 (function () {
-  var THEMES = ["classic"];
+  var THEMES = ["classic", "neo"];
   var SCHEMES = ["auto", "light", "dark"];
   var YEAR = 60 * 60 * 24 * 365;
   var osDark = window.matchMedia("(prefers-color-scheme: dark)");
@@ -19,10 +19,9 @@
   function get() {
     var theme = readCookie("bdev_theme");
     var scheme = readCookie("bdev_scheme");
-    return {
-      theme: THEMES.indexOf(theme) >= 0 ? theme : "classic",
-      scheme: SCHEMES.indexOf(scheme) >= 0 ? scheme : "auto",
-    };
+    theme = THEMES.indexOf(theme) >= 0 ? theme : "classic";
+    var fallback = theme === "neo" ? "dark" : "auto";
+    return { theme: theme, scheme: SCHEMES.indexOf(scheme) >= 0 ? scheme : fallback };
   }
 
   function apply() {
