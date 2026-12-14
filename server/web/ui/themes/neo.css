@@ -70,3 +70,12 @@
   --k-raised: #1d1e23;
   --k-accent-fg: #111214;
 }
+:root[data-theme="neo"] body { font-family: "Inter", -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+
+:root[data-theme="neo"] .k-btn.primary { background: var(--n-fg); color: var(--n-bg); }
+:root[data-theme="neo"] .k-input { border: 1px solid var(--n-line); background: var(--n-surface); }
+:root[data-theme="neo"] .k-input:focus { border-color: color-mix(in srgb, var(--n-accent) 55%, transparent); box-shadow: 0 0 0 3px var(--n-accent-soft); }
+:root[data-theme="neo"] .k-chip { border-radius: 6px; }
+:root[data-theme="neo"] .k-menu { border: 1px solid var(--n-line); }
+:root[data-theme="neo"] .k-modal { border: 1px solid var(--n-line); }
+@keyframes neo-breathe { 50% { opacity: .35; } }
