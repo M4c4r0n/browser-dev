@@ -1,5 +1,6 @@
 import { ROOT } from "../api.js";
 import { toggleTerminal } from "../shell.js";
+import { openSettings } from "./settings.js";
 import { el } from "../dom.js";
 import { CLOSED_STAGES, GROUPS, HIDDEN_STAGES, effectiveColumn, moveCard, state } from "./model.js";
 
@@ -54,6 +55,7 @@ function svgIcon(...paths) {
 const EYE_ICON = ["M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z", "M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"];
 const PR_ICON = ["M6 3v12", "M18 9v6", "M15 6h-3a3 3 0 0 0-3 3", "M6 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M18 21a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M6 9a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"];
 const TERM_ICON = ["M4 17l6-6-6-6", "M12 19h8"];
+const GEAR_ICON = ["M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z", "M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"];
 const INBOX_ICON = ["M22 12h-6l-2 3h-4l-2-3H2", "M5.5 5.1 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.5-6.9A2 2 0 0 0 16.7 4H7.3a2 2 0 0 0-1.8 1.1z"];
 
 const RINGS = [["five_hour", "5時間", 17]];
@@ -174,6 +176,7 @@ export function createSidebar(host, rail, actions) {
     const prs = railButton("PR 一覧", [svgIcon(...PR_ICON)], (e) => actions.openPrs(e.metaKey || e.ctrlKey));
     const inbox = railButton("受付", [svgIcon(...INBOX_ICON)], () => actions.open(ROOT));
     inbox.classList.add("inbox");
+    const settings = railButton("設定", [svgIcon(...GEAR_ICON)], () => openSettings());
     const works = items.filter((f) => f.column === "進行中").map((f) => {
       const btn = railButton(f.title || f.name, [workIcon(f.name)], () => actions.open(f.name), actions.selected() === f.name);
       btn.dataset.name = f.name;
@@ -183,7 +186,7 @@ export function createSidebar(host, rail, actions) {
       return btn;
     });
     const usage = el("div", { className: "rbtn rusage" }, [ringsNode(), el("span", { className: "rnum" })]);
-    rail.replaceChildren(open, usage, term, prs, inbox, el("div", { className: "rsep" }), ...works);
+    rail.replaceChildren(open, usage, term, prs, inbox, settings, el("div", { className: "rsep" }), ...works);
   }
 
   function dropTarget(node, group) {
@@ -248,13 +251,15 @@ export function createSidebar(host, rail, actions) {
     term.addEventListener("click", () => toggleTerminal());
     const newreq = el("div", { className: `newreq navbtn${actions.selected() === ROOT ? " sel" : ""}` }, [svgIcon(...INBOX_ICON), el("span", { textContent: "受付" })]);
     newreq.addEventListener("click", () => actions.open(ROOT));
+    const settings = el("button", { className: "setbtn navbtn", type: "button" }, [svgIcon(...GEAR_ICON), el("span", { textContent: "設定" })]);
+    settings.addEventListener("click", () => openSettings());
     const prs = el("a", { className: "prlink navbtn", href: "prs.html", title: "自分の PR の CI、レビュー、コメントを見る。Ctrl か ⌘ を押しながらで別タブ" }, [svgIcon(...PR_ICON), el("span", { textContent: "PR 一覧" })]);
     prs.addEventListener("click", (e) => {
       e.preventDefault();
       actions.openPrs(e.metaKey || e.ctrlKey);
     });
     host.replaceChildren(
-      el("div", { className: "top" }, [el("div", { className: "row" }, [reload, fold]), el("div", { id: "usage", className: "usage" }, [meter("5時間", state.usage && state.usage.five_hour), meter("7日", state.usage && state.usage.seven_day)]), term, prs, newreq, search]),
+      el("div", { className: "top" }, [el("div", { className: "row" }, [reload, fold]), el("div", { id: "usage", className: "usage" }, [meter("5時間", state.usage && state.usage.five_hour), meter("7日", state.usage && state.usage.seven_day)]), term, prs, newreq, settings, search]),
       el("div", { id: "list" }, groups),
     );
     drawRail(items);
