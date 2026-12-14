@@ -61,3 +61,33 @@
 }
 :root[data-theme="neo"] .glist { gap: 1px; padding: 2px 0; min-height: 0; }
 
+/* ── 作業の行: 飾りを「状態の点」1 つにまとめる ── */
+:root[data-theme="neo"] .card {
+  grid-template-columns: 22px minmax(0, 1fr); column-gap: 10px; min-height: 32px; padding: 5px 10px;
+  border: 0; border-radius: 6px; background: transparent; font-size: 13px;
+}
+:root[data-theme="neo"] .card:hover { background: var(--n-hover); }
+:root[data-theme="neo"] .card.sel { background: var(--n-active); box-shadow: none; }
+:root[data-theme="neo"] .card .title { font-weight: 500; color: var(--n-fg2); -webkit-line-clamp: 1; }
+:root[data-theme="neo"] .card.sel .title { color: var(--n-fg); }
+:root[data-theme="neo"] .ticon { width: 22px; height: 22px; border-radius: 6px; font-size: 13px; background: var(--n-surface) !important; }
+:root[data-theme="neo"] .card .num { top: 50%; transform: translateY(-50%); right: 8px; padding: 0; border: 0; background: transparent; color: var(--n-muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+:root[data-theme="neo"] .card .ctxbar { left: 42px; right: 10px; bottom: 2px; height: 2px; border-radius: 2px; opacity: 0; transition: opacity .15s; }
+:root[data-theme="neo"] .card:hover .ctxbar, :root[data-theme="neo"] .card.sel .ctxbar { opacity: 1; }
+:root[data-theme="neo"] .card .ctxbar .fill { background: var(--n-muted); }
+/* 動いている作業は、アイコンの右下の小さな点で示す */
+:root[data-theme="neo"] .card.working .ticon::after {
+  inset: auto -3px -3px auto; width: 8px; height: 8px; padding: 0; border-radius: 50%;
+  background: var(--n-ok); box-shadow: 0 0 0 2px var(--n-side); -webkit-mask: none; mask: none;
+  animation: neo-breathe 1.8s ease-in-out infinite;
+}
+
+/* ── 見出しの帯 ── */
+:root[data-theme="neo"] .mhead { height: 46px; padding: 0 20px; gap: 6px; border-bottom: 1px solid var(--n-line); }
+:root[data-theme="neo"] .mhead .mtitle { font-size: 13.5px; font-weight: 600; }
+:root[data-theme="neo"] .mhead button, :root[data-theme="neo"] .mhead .open {
+  height: 28px; padding: 0 10px; border: 0; border-radius: 6px; background: transparent;
+  color: var(--n-muted); font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center;
+}
+:root[data-theme="neo"] .mhead button:hover, :root[data-theme="neo"] .mhead .open:hover { background: var(--n-hover); color: var(--n-fg); }
+
