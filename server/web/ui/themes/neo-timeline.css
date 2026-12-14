@@ -1,0 +1,37 @@
+/* Neo の手順書 (work-index-timeline.html)。共通の色は neo.css にある */
+:root[data-theme="neo"] { --n-done: var(--n-fg2); --k-ok: var(--n-done); --k-surface-hover: var(--n-card); }
+
+:root[data-theme="neo"]:not([data-scheme="dark"]) body { background: var(--n-page); }
+:root[data-theme="neo"] body { font-size: 13.5px; line-height: 1.6; padding-top: 32px; }
+:root[data-theme="neo"] main { max-width: 960px; }
+:root[data-theme="neo"] h1 { font-size: 20px; font-weight: 600; letter-spacing: -.01em; }
+:root[data-theme="neo"] .summary { font-size: 13px; margin-bottom: 32px; }
+:root[data-theme="neo"] .tl .tlhead h2, :root[data-theme="neo"] .fhead { font-size: 11px; font-weight: 600; letter-spacing: .06em; color: var(--n-muted); }
+
+/* 縦の線と、各行の印 */
+:root[data-theme="neo"] .line { border-left: 1px solid var(--n-line); }
+:root[data-theme="neo"] .it::before { width: 9px; height: 9px; left: -24px; top: 14px; border-width: 1.5px; border-color: var(--n-muted); background: var(--n-bg); }
+:root[data-theme="neo"] .it.s-done::before { border-color: var(--n-done); background: var(--n-done); }
+:root[data-theme="neo"] .it.s-doing::before { border-color: var(--n-accent); background: var(--n-accent); box-shadow: 0 0 0 3px var(--n-accent-soft); }
+:root[data-theme="neo"] .it.s-blocked::before { border-color: var(--n-danger); background: var(--n-danger); }
+
+/* 行: 普通の手順は地のまま、PR だけカードにする */
+:root[data-theme="neo"] .it { padding: 6px 10px; border: 0; border-radius: 8px; background: transparent; }
+:root[data-theme="neo"] .it:hover { background: var(--n-hover); }
+:root[data-theme="neo"] .it.prit { padding: 14px 16px 12px; border: 1px solid var(--n-line); border-radius: 12px; background: var(--n-card); box-shadow: var(--n-shadow); }
+:root[data-theme="neo"] .it.prit:hover { background: var(--n-card); border-color: color-mix(in srgb, var(--n-fg) 18%, transparent); }
+:root[data-theme="neo"] .line.flat .it + .it { margin-top: 4px; }
+:root[data-theme="neo"] .line.flat .it.prit + .it, :root[data-theme="neo"] .line.flat .it + .it.prit { margin-top: 10px; }
+:root[data-theme="neo"] .it .grip { opacity: 0; transition: opacity .15s; }
+:root[data-theme="neo"] .it:hover .grip { opacity: .6; }
+:root[data-theme="neo"] .it .tt { font-weight: 500; }
+:root[data-theme="neo"] .it.prit .tt { font-size: 14px; font-weight: 600; }
+:root[data-theme="neo"] .it.prit .tt small { font-variant-numeric: tabular-nums; }
+:root[data-theme="neo"] .it .tmeta { font-size: 12px; }
+
+/* 状態の札: 地の塗りをやめ、細い枠と点と文字だけにする */
+:root[data-theme="neo"] .it .stat { height: 20px; padding: 0 8px 0 18px; border-radius: 6px; background: transparent radial-gradient(circle at 9px 50%, currentColor 3px, transparent 3.5px); box-shadow: inset 0 0 0 1px var(--n-line); color: var(--n-muted); font-size: 11px; font-weight: 600; }
+:root[data-theme="neo"] .it.s-doing .stat { color: var(--n-accent); }
+:root[data-theme="neo"] .it.s-blocked .stat { color: var(--n-danger); }
+:root[data-theme="neo"] .it .k-chip { height: 20px; padding: 0 7px; border-radius: 6px; font-size: 10.5px; }
+:root[data-theme="neo"] .it .k-chip.ai, :root[data-theme="neo"] .it .k-chip.human, :root[data-theme="neo"] .it .k-chip.gate { background: var(--n-hover); color: var(--n-muted); }
