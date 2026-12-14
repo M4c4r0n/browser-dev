@@ -12,6 +12,10 @@
     return m ? m[1] : "";
   }
 
+  function writeCookie(name, value) {
+    document.cookie = name + "=" + value + "; Path=/; Max-Age=" + YEAR + "; SameSite=Lax";
+  }
+
   function get() {
     var theme = readCookie("bdev_theme");
     var scheme = readCookie("bdev_scheme");
@@ -29,10 +33,38 @@
     root.setAttribute("data-scheme", scheme);
   }
 
-  function stub(name) {
-    return function () { throw new Error(name + ": 未実装 (次コミットで実装)"); };
+  // 成果物のポートの画面は別オリジンで直接触れないので、合図だけ送り、
+  // 受け取った側が自分で apply する。
+  function tellFrames() {
+    for (var i = 0; i < window.frames.length; i++) {
+      window.frames[i].postMessage({ bdevTheme: "refresh" }, "*");
+    }
   }
 
-  window.bdevTheme = { get: get, set: stub("bdevTheme.set") };
+  function refresh() {
+    apply();
+    tellFrames();
+  }
+
+  function set(next) {
+    var cur = get();
+    var theme = next.theme || cur.theme;
+    var scheme = next.scheme || cur.scheme;
+    writeCookie("bdev_theme", theme);
+    writeCookie("bdev_scheme", scheme);
+    refresh();
+  }
+
+  window.addEventListener("message", function (e) {
+    if (e.data && e.data.bdevTheme === "refresh") refresh();
+  });
+  osDark.addEventListener("change", apply);
+  // 別のタブで設定を変えたときは、そのタブに戻ってきた時点で合わせる
+  window.addEventListener("focus", apply);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) apply();
+  });
+
+  window.bdevTheme = { get: get, set: set, refresh: refresh };
   apply();
 })();
