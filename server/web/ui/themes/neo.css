@@ -23,4 +23,25 @@
   --n-info: #3b82c4;
   --n-code: #f0f0f3;
   --n-shadow: 0 1px 2px rgba(15, 17, 25, .05);
+
+  --k-bg: var(--n-bg);
+  --k-surface: var(--n-card);
+  --k-surface-hover: var(--n-hover);
+  --k-raised: var(--n-card);
+  --k-fg: var(--n-fg);
+  --k-muted: var(--n-muted);
+  --k-line: var(--n-line);
+  --k-soft: var(--n-hover);
+  --k-soft-hover: var(--n-active);
+  --k-accent: var(--n-accent);
+  --k-accent-soft: var(--n-accent-soft);
+  --k-accent-fg: #fff;
+  --k-ok: var(--n-ok);
+  --k-ok-soft: color-mix(in srgb, var(--n-ok) 14%, transparent);
+  --k-danger: var(--n-danger);
+  --k-danger-soft: color-mix(in srgb, var(--n-danger) 12%, transparent);
+  --k-human: var(--n-warn);
+  --k-human-soft: color-mix(in srgb, var(--n-warn) 14%, transparent);
+  --k-ai: var(--n-accent);
+  --k-ai-soft: var(--n-accent-soft);
 }
