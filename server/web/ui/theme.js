@@ -1,3 +1,4 @@
+// 描画前に色を決めないと一瞬ちらつくので、各ページの <head> で同期的に読み込む。
 (function () {
   var THEMES = ["classic"];
   var SCHEMES = ["auto", "light", "dark"];
@@ -20,9 +21,18 @@
     };
   }
 
+  function apply() {
+    var pref = get();
+    var root = document.documentElement;
+    var scheme = pref.scheme === "auto" ? (osDark.matches ? "dark" : "light") : pref.scheme;
+    root.setAttribute("data-theme", pref.theme);
+    root.setAttribute("data-scheme", scheme);
+  }
+
   function stub(name) {
     return function () { throw new Error(name + ": 未実装 (次コミットで実装)"); };
   }
 
   window.bdevTheme = { get: get, set: stub("bdevTheme.set") };
+  apply();
 })();
