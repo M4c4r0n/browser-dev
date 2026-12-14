@@ -10,7 +10,7 @@ function section(label, body) {
   return el("div", { className: "set-sec" }, [el("div", { className: "set-label", textContent: label }), body]);
 }
 
-function themePicker() {
+function themePicker(onChange) {
   const current = window.bdevTheme.get().theme;
   const cards = THEMES.map(([value, name, note]) => {
     const card = el("button", { type: "button", className: `set-theme ${value}${value === current ? " on" : ""}` }, [
@@ -21,6 +21,7 @@ function themePicker() {
     card.addEventListener("click", () => {
       window.bdevTheme.set({ theme: value });
       cards.forEach((other) => other.classList.toggle("on", other === card));
+      onChange();
     });
     return card;
   });
@@ -37,7 +38,13 @@ function schemePicker() {
     });
     return btn;
   });
-  return el("div", { className: "k-seg" }, buttons);
+  const seg = el("div", { className: "k-seg" }, buttons);
+  // テーマを変えると既定の明暗も変わりうるので、選択状態を読み直せるようにしておく
+  seg.sync = () => {
+    const now = window.bdevTheme.get().scheme;
+    buttons.forEach((btn, i) => btn.classList.toggle("on", SCHEMES[i][0] === now));
+  };
+  return seg;
 }
 
 export function openSettings() {
@@ -55,12 +62,13 @@ export function openSettings() {
     e.stopPropagation();
     close();
   };
+  const scheme = schemePicker();
   const done = el("button", { type: "button", className: "k-btn primary", textContent: "閉じる" });
   done.addEventListener("click", close);
   box.append(
     el("h3", { textContent: "設定" }),
-    section("テーマ", themePicker()),
-    section("表示", schemePicker()),
+    section("テーマ", themePicker(() => scheme.sync())),
+    section("表示", scheme),
     el("div", { className: "k-modal-acts" }, [done]),
   );
   back.addEventListener("click", (e) => { if (e.target === back) close(); });
