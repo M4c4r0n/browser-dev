@@ -12,6 +12,7 @@
   --working: #22c55e;
   --warn: #d29922;
   --danger: #e5484d;
+  --frame-bg: #fff;
 }
 @media (prefers-color-scheme: dark) {
   :root {
@@ -138,13 +139,13 @@ input[type=search] {
 .placeholder { margin: auto; color: var(--muted); }
 .cols { flex: 1; min-height: 0; display: flex; }
 .chatcol { flex: 1; min-width: 0; min-height: 0; display: flex; flex-direction: column; }
-.pane { flex: 1.2; min-width: 0; border: 0; border-left: 1px solid var(--line); background: #fff; }
+.pane { flex: 1.2; min-width: 0; border: 0; border-left: 1px solid var(--line); background: var(--frame-bg); }
 .mhead button { white-space: nowrap; }
 body.side-hidden #side { display: none; }
 body.side-hidden #rail { display: flex; }
 .bdev-term-back { position: fixed; inset: 0; z-index: 1000; background: rgba(0, 0, 0, .45); display: flex; align-items: center; justify-content: center; }
 .bdev-term-back[hidden] { display: none; }
-.bdev-term-panel { position: relative; width: min(1100px, 96vw); height: min(800px, 92vh); background: #fff; border-radius: 10px; box-shadow: 0 12px 48px rgba(0, 0, 0, .4); overflow: hidden; }
+.bdev-term-panel { position: relative; width: min(1100px, 96vw); height: min(800px, 92vh); background: var(--frame-bg); border-radius: 10px; box-shadow: 0 12px 48px rgba(0, 0, 0, .4); overflow: hidden; }
 .bdev-term-panel iframe { width: 100%; height: 100%; border: 0; display: block; }
 .bdev-term-close { position: absolute; top: 8px; right: 10px; z-index: 1; width: 30px; height: 30px; border: 0; border-radius: 50%; background: rgba(0, 0, 0, .08); font-size: 18px; line-height: 1; cursor: pointer; }
 #rail { display: none; width: 60px; flex: none; flex-direction: column; align-items: center; gap: 8px; padding: 10px 0; overflow-y: auto; border-right: 1px solid var(--line); background: var(--lane); }
