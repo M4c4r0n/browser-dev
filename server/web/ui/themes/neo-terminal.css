@@ -1,0 +1,40 @@
+/* Neo のターミナル (terminal.html)。共通の色は neo.css にある */
+:root[data-theme="neo"] {
+  --bg: var(--n-bg); --fg: var(--n-fg); --mute: var(--n-muted); --line: var(--n-line);
+  --accent: var(--n-accent); --pre: var(--n-surface); --danger: var(--n-danger); --ok: var(--n-ok); --card: var(--n-card);
+}
+:root[data-theme="neo"]:not([data-scheme="dark"]) body { background: var(--n-page); }
+
+:root[data-theme="neo"] body { font-size: 13px; padding: 14px 20px 20px; }
+:root[data-theme="neo"] header h1 { font-size: 14px; font-weight: 600; }
+:root[data-theme="neo"] h2 { font-size: 11px; font-weight: 600; letter-spacing: .06em; margin: 18px 0 8px; }
+:root[data-theme="neo"] .count { padding: 0 6px; border-radius: 5px; background: var(--n-active); color: var(--n-fg2); font-weight: 600; }
+:root[data-theme="neo"] .count.zero { background: transparent; color: var(--n-muted); }
+:root[data-theme="neo"] button { height: 28px; padding: 0 12px; border: 0; border-radius: 7px; background: var(--n-fg); color: var(--n-bg); font-size: 12px; font-weight: 500; }
+:root[data-theme="neo"] button.ghost { background: var(--n-hover); color: var(--n-fg2); }
+:root[data-theme="neo"] button.ghost:hover { background: var(--n-active); color: var(--n-fg); }
+:root[data-theme="neo"] button.danger { background: transparent; color: var(--n-danger); }
+:root[data-theme="neo"] button.danger:hover { background: color-mix(in srgb, var(--n-danger) 12%, transparent); }
+:root[data-theme="neo"] button.small { height: 24px; padding: 0 9px; }
+:root[data-theme="neo"] .compose { padding: 6px 6px 6px 12px; border: 1px solid var(--n-line); border-radius: 12px; background: var(--n-surface); }
+:root[data-theme="neo"] .compose:focus-within { border-color: color-mix(in srgb, var(--n-accent) 55%, transparent); box-shadow: 0 0 0 3px var(--n-accent-soft); }
+:root[data-theme="neo"] .compose textarea { border: 0; background: transparent; padding: 4px 0; outline: none; }
+:root[data-theme="neo"] .compose button { align-self: flex-end; }
+:root[data-theme="neo"] .q { padding: 12px 14px; border-color: var(--n-line); border-radius: 12px; }
+:root[data-theme="neo"] .q .meta b { font-weight: 600; }
+:root[data-theme="neo"] pre { border-radius: 8px; font: 12px/1.6 "JetBrains Mono", ui-monospace, Menlo, monospace; }
+:root[data-theme="neo"] .h { border: 0; border-radius: 8px; background: transparent; margin: 1px 0; }
+:root[data-theme="neo"] .h:hover { background: var(--n-hover); }
+:root[data-theme="neo"] .h .hb { padding: 0 7px; border-radius: 5px; font-size: 11px; font-weight: 600; }
+:root[data-theme="neo"] .h .hb.ok { background: transparent; color: var(--n-ok); }
+:root[data-theme="neo"] .h .hb.failed { background: transparent; color: var(--n-danger); }
+:root[data-theme="neo"] .h .hb.running { background: transparent; color: var(--n-accent); }
+/* 端末: タブを黒い面に溶け込ませ、1 枚の窓に見せる */
+:root[data-theme="neo"] .tabs { gap: 0; padding: 6px 6px 0; border: 1px solid var(--n-line); border-bottom: 0; border-radius: 12px 12px 0 0; background: var(--n-term); }
+:root[data-theme="neo"] .tab { height: 30px; padding: 0 12px; border: 0; border-radius: 8px 8px 0 0; background: transparent; color: #8a8f99; }
+:root[data-theme="neo"] .tab.on { background: #17181c; color: #e8e9ed; border: 0; }
+:root[data-theme="neo"] .tab .dot { width: 6px; height: 6px; }
+:root[data-theme="neo"] .panes { padding: 10px 12px; border: 1px solid var(--n-line); border-top: 0; border-radius: 0 0 12px 12px; background: #17181c; }
+:root[data-theme="neo"] #newshell { height: 24px; margin: 0 0 3px 6px; background: transparent; color: #8a8f99; }
+:root[data-theme="neo"] .tstate { font-size: 11.5px; }
+
