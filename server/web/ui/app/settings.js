@@ -53,9 +53,11 @@ export function openSettings() {
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-label", "設定");
   const back = el("div", { className: "k-modal-back set-back" }, [box]);
+  const opener = document.activeElement;
   const close = () => {
     back.remove();
     document.removeEventListener("keydown", onKey, true);
+    opener?.focus();
   };
   const onKey = (e) => {
     if (e.key !== "Escape") return;
@@ -74,5 +76,5 @@ export function openSettings() {
   back.addEventListener("click", (e) => { if (e.target === back) close(); });
   document.addEventListener("keydown", onKey, true);
   document.body.append(back);
-  box.querySelector("button.on, button").focus();
+  (box.querySelector("button.on") || box.querySelector("button")).focus();
 }
