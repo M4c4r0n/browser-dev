@@ -35,3 +35,33 @@
 :root[data-theme="neo"] .it.s-blocked .stat { color: var(--n-danger); }
 :root[data-theme="neo"] .it .k-chip { height: 20px; padding: 0 7px; border-radius: 6px; font-size: 10.5px; }
 :root[data-theme="neo"] .it .k-chip.ai, :root[data-theme="neo"] .it .k-chip.human, :root[data-theme="neo"] .it .k-chip.gate { background: var(--n-hover); color: var(--n-muted); }
+
+/* PR の段: 状態は点の色で示し、つなぐ線は状態によらず灰色 */
+:root[data-theme="neo"] .prit .steps { margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--n-line); }
+:root[data-theme="neo"] .prit .st { font-size: 10.5px; gap: 6px; }
+:root[data-theme="neo"] .prit .st::before { top: 4px; height: 1.5px; background: var(--n-line); }
+:root[data-theme="neo"] .prit .st.done::before, :root[data-theme="neo"] .prit .st.fail::before, :root[data-theme="neo"] .prit .st.wait::before,
+:root[data-theme="neo"] .prit .st.now::before, :root[data-theme="neo"] .prit .st.run::before, :root[data-theme="neo"] .prit .st.skip::before { background: var(--n-done); }
+:root[data-theme="neo"] .prit .st i { width: 10px; height: 10px; border-width: 1.5px; border-color: var(--n-line); background: var(--n-card); }
+:root[data-theme="neo"] .prit .st.done i { border-color: var(--n-done); background: var(--n-done); }
+:root[data-theme="neo"] .prit .st.now i { border-color: var(--n-accent); background: var(--n-card); box-shadow: 0 0 0 3px var(--n-accent-soft); }
+:root[data-theme="neo"] .prit .st.run i { border-color: var(--n-accent); background: var(--n-accent); box-shadow: 0 0 0 3px var(--n-accent-soft); animation: neo-breathe 1.8s ease-in-out infinite; }
+:root[data-theme="neo"] .prit .st.fail i { border-color: var(--n-danger); background: var(--n-danger); box-shadow: 0 0 0 3px color-mix(in srgb, var(--n-danger) 20%, transparent); }
+:root[data-theme="neo"] .prit .st.wait i { border-color: var(--n-warn); background: var(--n-warn); }
+:root[data-theme="neo"] .prit .st.now, :root[data-theme="neo"] .prit .st.run { color: var(--n-accent); }
+
+/* ボタン: 主役の 1 つだけ塗り、残りは控えめに */
+:root[data-theme="neo"] .it .side { gap: 4px; }
+:root[data-theme="neo"] .it .side .k-btn { height: 26px; padding: 0 10px; border-radius: 7px; font-size: 12px; }
+:root[data-theme="neo"] .it .side .k-btn:not(.primary) { background: transparent; color: var(--n-muted); }
+:root[data-theme="neo"] .it .side .k-btn:not(.primary):hover { background: var(--n-hover); color: var(--n-fg); }
+:root[data-theme="neo"] .it .side .k-btn.primary, :root[data-theme="neo"] .it .approve { background: var(--n-fg); color: var(--n-bg); }
+:root[data-theme="neo"] .it .side .k-chip.ok { background: transparent; color: var(--n-ok); padding-left: 0; }
+
+/* 成果物の一覧 (作業の一覧の画面と同じ部品) */
+:root[data-theme="neo"] .grid { gap: 6px; }
+:root[data-theme="neo"] .card { padding: 12px 16px; border-radius: 10px; }
+:root[data-theme="neo"] .card:hover { border-color: color-mix(in srgb, var(--n-fg) 18%, transparent); }
+:root[data-theme="neo"] .kind { min-width: 0; padding: 2px 8px; border-radius: 6px; background: var(--n-hover); color: var(--n-muted); font-size: 11px; font-weight: 600; }
+:root[data-theme="neo"] .name { font-weight: 600; font-size: 13.5px; }
+:root[data-theme="neo"] .file, :root[data-theme="neo"] .meta { font-size: 11.5px; font-variant-numeric: tabular-nums; }
