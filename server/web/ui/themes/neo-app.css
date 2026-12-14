@@ -14,3 +14,50 @@
 
 :root[data-theme="neo"] body { font-size: 13px; line-height: 1.55; letter-spacing: .01em; }
 
+/* ── サイドバー: 箱をやめて、背の低い行で並べる ── */
+:root[data-theme="neo"] #side { width: 264px; background: var(--n-side); border-right: 1px solid var(--n-line); }
+:root[data-theme="neo"] #side .top { gap: 1px; padding: 10px 8px 6px; }
+:root[data-theme="neo"] #side .top .row { gap: 2px; margin-bottom: 6px; }
+:root[data-theme="neo"] #side .top .row button {
+  flex: none; height: 26px; padding: 0 8px; border: 0; border-radius: 6px;
+  background: transparent; color: var(--n-muted); font-size: 12px;
+}
+:root[data-theme="neo"] #side .top .row button:first-child { margin-right: auto; }
+:root[data-theme="neo"] #side .top .row button:hover { background: var(--n-hover); color: var(--n-fg); }
+
+:root[data-theme="neo"] .usage { gap: 6px; padding: 4px 10px 12px; border: 0; background: transparent; }
+:root[data-theme="neo"] .meter .mname { font-size: 11px; font-weight: 500; }
+:root[data-theme="neo"] .meter .mpct { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; }
+:root[data-theme="neo"] .meter .mrest { font-size: 11px; }
+:root[data-theme="neo"] .meter .track { height: 3px; margin-top: 4px; background: var(--n-active); }
+:root[data-theme="neo"] .meter .fill { background: var(--n-fg2); }
+:root[data-theme="neo"] .meter.warn .fill { background: var(--n-warn); }
+:root[data-theme="neo"] .meter.warn .mpct { color: var(--n-warn); }
+:root[data-theme="neo"] .meter.danger .fill { background: var(--n-danger); }
+:root[data-theme="neo"] .meter.danger .mpct { color: var(--n-danger); }
+
+:root[data-theme="neo"] .navbtn,
+:root[data-theme="neo"] .newreq,
+:root[data-theme="neo"] .prlink {
+  justify-content: flex-start; gap: 10px; height: 30px; padding: 0 10px;
+  border: 0; border-radius: 6px; background: transparent;
+  color: var(--n-fg2); font-size: 13px; font-weight: 500; text-align: left;
+}
+:root[data-theme="neo"] .navbtn svg { width: 16px; height: 16px; color: var(--n-muted); stroke-width: 1.6; }
+:root[data-theme="neo"] .navbtn:hover, :root[data-theme="neo"] .newreq:hover, :root[data-theme="neo"] .prlink:hover { background: var(--n-hover); color: var(--n-fg); text-decoration: none; }
+:root[data-theme="neo"] .newreq.sel, :root[data-theme="neo"] .navbtn.sel { background: var(--n-active); color: var(--n-fg); }
+
+:root[data-theme="neo"] #side input[type=search] {
+  height: 30px; margin-top: 8px; padding: 0 10px; border: 1px solid var(--n-line); border-radius: 7px;
+  background: var(--n-bg); font-size: 12.5px;
+}
+:root[data-theme="neo"] #side input[type=search]:focus { outline: none; border-color: var(--n-accent); box-shadow: 0 0 0 3px var(--n-accent-soft); }
+
+:root[data-theme="neo"] #list { padding: 0 8px 24px; }
+:root[data-theme="neo"] .group { margin-top: 14px; }
+:root[data-theme="neo"] .ghead {
+  padding: 0 10px 4px; border-radius: 0; background: transparent;
+  color: var(--n-muted); font-size: 11px; font-weight: 600; letter-spacing: .06em;
+}
+:root[data-theme="neo"] .glist { gap: 1px; padding: 2px 0; min-height: 0; }
+
