@@ -46,12 +46,10 @@
     tellFrames();
   }
 
+  // 渡された項目だけを保存する。テーマだけ変えたときに明暗まで書くと、Neo の既定の暗い表示が効かなくなる
   function set(next) {
-    var cur = get();
-    var theme = next.theme || cur.theme;
-    var scheme = next.scheme || cur.scheme;
-    writeCookie("bdev_theme", theme);
-    writeCookie("bdev_scheme", scheme);
+    if (next.theme) writeCookie("bdev_theme", next.theme);
+    if (next.scheme) writeCookie("bdev_scheme", next.scheme);
     refresh();
   }
 
