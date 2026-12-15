@@ -1,5 +1,5 @@
 import { createComposer } from "./composer.js";
-import { hasActive, pendingNodes, renderThread } from "./thread.js";
+import { hasActive, pendingNodes, renderThread, workingNode } from "./thread.js";
 
 const SKIP = "script, style, noscript, textarea, .cm-pop, .cm-trigger, .cm-orphans, .cm-crumb, .cm-approve, .cm-stale, .cm-dialog, .bdev-term-back";
 const MAX_QUOTE = 400;
@@ -118,7 +118,7 @@ export function createSelection(ctx, store) {
       return;
     }
     const list = groups.get(pop.quote) || [];
-    pop.log.replaceChildren(...renderThread(list, store), ...pendingNodes(pop.composer.pending));
+    pop.log.replaceChildren(...renderThread(list, store), ...pendingNodes(pop.composer.pending), ...workingNode(list, store));
     pop.log.scrollTop = pop.log.scrollHeight;
   }
 

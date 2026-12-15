@@ -6,6 +6,9 @@ export function createStore(ctx) {
   let comments = [];
   let snapshot = "";
   let working = false;
+  let workingSince = 0;
+  let agents = 0;
+  let commands = 0;
   let processing = new Set();
   let queued = new Set();
   let timer = 0;
@@ -17,8 +20,14 @@ export function createStore(ctx) {
     const nextWorking = Boolean(state && state.working);
     const nextProcessing = new Set((state && state.processing) || []);
     const nextQueued = new Set((state && state.queued) || []);
-    if (nextWorking === working && sameSet(nextProcessing, processing) && sameSet(nextQueued, queued)) return;
+    const nextAgents = (state && state.agents) || 0;
+    const nextCommands = (state && state.commands) || 0;
+    if (nextWorking === working && nextAgents === agents && nextCommands === commands && sameSet(nextProcessing, processing) && sameSet(nextQueued, queued)) return;
+    // サーバは動き始めた時刻を持たないので、画面が「動いている」と知った時刻から数える
+    if (nextWorking && !working) workingSince = Date.now();
     working = nextWorking;
+    agents = nextAgents;
+    commands = nextCommands;
     processing = nextProcessing;
     queued = nextQueued;
     notify();
@@ -39,6 +48,9 @@ export function createStore(ctx) {
   return {
     get comments() { return comments; },
     get working() { return working; },
+    get workingSince() { return workingSince; },
+    get agents() { return agents; },
+    get commands() { return commands; },
     get processing() { return processing; },
     get queued() { return queued; },
     subscribe(fn) { subscribers.add(fn); return () => subscribers.delete(fn); },
