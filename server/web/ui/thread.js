@@ -17,9 +17,9 @@ function timeNode(created) {
   return [el("time", { className: "mtime", dateTime: d.toISOString(), title: full, textContent: text })];
 }
 
-export function messageNode(m, store) {
+export function messageNode(m, store, latest = false) {
   if (!USER_STATUSES.has(m.status)) {
-    return el("div", { className: "msg claude md", tabIndex: 0 }, [...timeNode(m.created), ...renderMarkdown(m.text)]);
+    return el("div", { className: `msg claude md${latest ? " latest" : ""}`, tabIndex: 0 }, [...timeNode(m.created), ...renderMarkdown(m.text)]);
   }
   const cancelled = m.status === "cancelled";
   const processing = !cancelled && store.processing.has(m.created);
@@ -47,7 +47,11 @@ export function messageNode(m, store) {
   return node;
 }
 
-export const renderThread = (list, store) => list.map((m) => messageNode(m, store));
+// latest 以外の時刻は、マウスを乗せるかフォーカスしたときだけ出る (thread.css)
+export function renderThread(list, store) {
+  const last = list.findLastIndex((m) => !USER_STATUSES.has(m.status));
+  return list.map((m, i) => messageNode(m, store, i === last));
+}
 
 export const hasActive = (list, store) => list.some((m) => m.status === "open" && (store.processing.has(m.created) || store.queued.has(m.created)));
 
