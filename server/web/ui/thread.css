@@ -31,7 +31,7 @@
 .thread .working-row .wdots i:nth-child(3) { animation-delay: .3s; }
 @keyframes working-wave { 0%, 60%, 100% { transform: none; opacity: .35; } 30% { transform: translateY(-4px); opacity: 1; } }
 @media (prefers-reduced-motion: reduce) {
-  .thread .working-row .wdots i { animation: none; }
+  .thread .msg.processing, .thread .working-row .wdots i { animation: none; }
   .thread .working-row .wdots i { opacity: .8; }
 }
 .thread .msg.md { white-space: normal; }
