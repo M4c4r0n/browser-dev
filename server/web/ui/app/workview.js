@@ -2,7 +2,7 @@ import { CHAT, ROOT, api, config, timelineUrl } from "../api.js";
 import { el } from "../dom.js";
 import { createComposer } from "../composer.js";
 import { createStore } from "../store.js";
-import { pendingNodes, renderThread } from "../thread.js";
+import { pendingNodes, renderThread, workingNode } from "../thread.js";
 import { state } from "./model.js";
 
 const SPLIT_KEY = "bdev-split-open";
@@ -152,6 +152,7 @@ export function createWorkView(main) {
       log.replaceChildren(
         ...renderThread(mine, store),
         ...pendingNodes(composer.pending),
+        ...workingNode(mine, store, { whole: true }),
       );
       if (stick) log.scrollTop = log.scrollHeight;
     };

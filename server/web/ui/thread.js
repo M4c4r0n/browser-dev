@@ -36,3 +36,9 @@ export const renderThread = (list, store) => list.map((m) => messageNode(m, stor
 export const hasActive = (list, store) => list.some((m) => m.status === "open" && (store.processing.has(m.created) || store.queued.has(m.created)));
 
 export const pendingNodes = (texts) => texts.map((t) => el("div", { className: "msg pending" }, linkify(t)));
+
+// 返事が来る位置に「いま動いている」ことを出す。whole が真なら、この作業の claude が何をしていても出す
+// (メインの会話)。偽なら、渡した会話のメッセージを処理しているときだけ出す (成果物上のコメント)
+export function workingNode(list, store, { whole = false } = {}) {
+  throw new Error("workingNode: 未実装 (次コミットで実装)");
+}
