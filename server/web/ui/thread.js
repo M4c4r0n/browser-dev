@@ -5,13 +5,27 @@ const USER_STATUSES = new Set(["open", "answered", "cancelled"]);
 
 const pad = (n) => String(n).padStart(2, "0");
 
+function timeNode(created) {
+  const d = new Date(created);
+  if (Number.isNaN(d.getTime())) return [];
+  const now = new Date();
+  const hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const md = `${d.getMonth() + 1}/${d.getDate()}`;
+  const sameDay = d.toDateString() === now.toDateString();
+  const text = sameDay ? hm : d.getFullYear() === now.getFullYear() ? `${md} ${hm}` : `${d.getFullYear()}/${md} ${hm}`;
+  const full = `${d.getFullYear()}/${pad(d.getMonth() + 1)}/${pad(d.getDate())} ${hm}`;
+  return [el("time", { className: "mtime", dateTime: d.toISOString(), title: full, textContent: text })];
+}
+
 export function messageNode(m, store) {
-  if (!USER_STATUSES.has(m.status)) return el("div", { className: "msg claude md" }, renderMarkdown(m.text));
+  if (!USER_STATUSES.has(m.status)) {
+    return el("div", { className: "msg claude md", tabIndex: 0 }, [...timeNode(m.created), ...renderMarkdown(m.text)]);
+  }
   const cancelled = m.status === "cancelled";
   const processing = !cancelled && store.processing.has(m.created);
   const queued = !cancelled && !processing && store.queued.has(m.created);
   const classes = ["msg", cancelled && "cancelled", processing && "processing", queued && "queued", (processing || queued) && "withbtn"];
-  const node = el("div", { className: classes.filter(Boolean).join(" ") }, [el("div", { className: "mtext" }, linkify(m.text))]);
+  const node = el("div", { className: classes.filter(Boolean).join(" "), tabIndex: 0 }, [...timeNode(m.created), el("div", { className: "mtext" }, linkify(m.text))]);
   if (processing || queued) {
     const button = el("button", {
       className: "msgbtn",
