@@ -40,5 +40,13 @@ export const pendingNodes = (texts) => texts.map((t) => el("div", { className: "
 // 返事が来る位置に「いま動いている」ことを出す。whole が真なら、この作業の claude が何をしていても出す
 // (メインの会話)。偽なら、渡した会話のメッセージを処理しているときだけ出す (成果物上のコメント)
 export function workingNode(list, store, { whole = false } = {}) {
-  throw new Error("workingNode: 未実装 (次コミットで実装)");
+  const thinking = list.some((m) => m.status === "open" && store.processing.has(m.created));
+  if (!thinking && !(whole && store.working)) return [];
+  const bg = [store.agents && `エージェント ${store.agents}`, store.commands && `コマンド ${store.commands}`].filter(Boolean);
+  const label = thinking || !bg.length ? "考えています" : `裏で作業しています (${bg.join("・")})`;
+  const node = el("div", { className: "working-row", role: "status" }, [
+    el("span", { className: "wdots", ariaHidden: "true" }, [el("i"), el("i"), el("i")]),
+    el("span", { className: "wlabel", textContent: label }),
+  ]);
+  return [node];
 }
