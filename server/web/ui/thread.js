@@ -3,6 +3,8 @@ import { linkify, renderMarkdown } from "./markdown.js";
 
 const USER_STATUSES = new Set(["open", "answered", "cancelled"]);
 
+const pad = (n) => String(n).padStart(2, "0");
+
 export function messageNode(m, store) {
   if (!USER_STATUSES.has(m.status)) return el("div", { className: "msg claude md" }, renderMarkdown(m.text));
   const cancelled = m.status === "cancelled";
@@ -37,6 +39,18 @@ export const hasActive = (list, store) => list.some((m) => m.status === "open" &
 
 export const pendingNodes = (texts) => texts.map((t) => el("div", { className: "msg pending" }, linkify(t)));
 
+const elapsed = (since) => {
+  const s = Math.max(0, Math.floor((Date.now() - since) / 1000));
+  return `${Math.floor(s / 60)}:${pad(s % 60)}`;
+};
+
+let ticking = 0;
+function tick() {
+  const nodes = document.querySelectorAll(".working-row .wtime");
+  if (!nodes.length) { clearInterval(ticking); ticking = 0; return; }
+  nodes.forEach((n) => { n.textContent = elapsed(Number(n.dataset.since)); });
+}
+
 // 返事が来る位置に「いま動いている」ことを出す。whole が真なら、この作業の claude が何をしていても出す
 // (メインの会話)。偽なら、渡した会話のメッセージを処理しているときだけ出す (成果物上のコメント)
 export function workingNode(list, store, { whole = false } = {}) {
@@ -44,9 +58,14 @@ export function workingNode(list, store, { whole = false } = {}) {
   if (!thinking && !(whole && store.working)) return [];
   const bg = [store.agents && `エージェント ${store.agents}`, store.commands && `コマンド ${store.commands}`].filter(Boolean);
   const label = thinking || !bg.length ? "考えています" : `裏で作業しています (${bg.join("・")})`;
+  const since = store.workingSince;
+  const time = el("span", { className: "wtime", textContent: elapsed(since) });
+  time.dataset.since = String(since);
   const node = el("div", { className: "working-row", role: "status" }, [
     el("span", { className: "wdots", ariaHidden: "true" }, [el("i"), el("i"), el("i")]),
     el("span", { className: "wlabel", textContent: label }),
+    time,
   ]);
+  if (!ticking) ticking = setInterval(tick, 1000);
   return [node];
 }

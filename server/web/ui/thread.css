@@ -24,6 +24,7 @@
 .thread .msg.processing .msgbtn { border-color: var(--t-working); color: var(--t-working); }
 @keyframes msg-pulse { 50% { opacity: .45; } }
 .thread .working-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; padding: 4px 2px; color: var(--t-muted); font-size: 13px; }
+.thread .working-row .wtime { font-variant-numeric: tabular-nums; opacity: .8; }
 .thread .working-row .wdots { display: inline-flex; gap: 4px; }
 .thread .working-row .wdots i { width: 6px; height: 6px; border-radius: 50%; background: var(--t-working); animation: working-wave 1.2s ease-in-out infinite; }
 .thread .working-row .wdots i:nth-child(2) { animation-delay: .15s; }
